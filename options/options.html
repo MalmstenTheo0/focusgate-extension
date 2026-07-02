@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FocusGate — Opciones</title>
+  <link rel="stylesheet" href="../common/theme.css" />
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <div class="layout">
+    <nav class="sidebar">
+      <div class="brand">
+        <svg class="lucide" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/></svg>
+        FocusGate
+      </div>
+      <a href="#sites">Sitios bloqueados</a>
+      <a href="#exceptions">Excepciones</a>
+      <a href="#challenges">Desafíos</a>
+      <a href="#access">Acceso tras desafío</a>
+      <a href="#modes">Modos de bloqueo</a>
+      <a href="#cancel">Cancelación</a>
+      <a href="#quota">Urgencias</a>
+      <a href="#hardmode">Hard Mode</a>
+      <a href="#appearance">Apariencia</a>
+      <a href="#stats">Estadísticas</a>
+      <a href="#help">Cómo funciona</a>
+    </nav>
+
+    <main class="content">
+      <p id="global-error" class="error hidden"></p>
+
+      <div class="cols">
+      <!-- F1: Sitios | Excepciones -->
+
+      <section id="sites" class="card">
+        <h2>Sitios bloqueados</h2>
+        <p class="hint">Dominios que se bloquean durante los períodos de foco (incluye subdominios).</p>
+        <div class="row">
+          <input type="text" id="domain-input" placeholder="ej: youtube.com" />
+          <button id="domain-add" class="btn">Agregar</button>
+        </div>
+        <ul id="domain-list" class="item-list"></ul>
+      </section>
+
+      <section id="exceptions" class="card">
+        <h2>Excepciones (URLs exactas)</h2>
+        <p class="hint">
+          URLs específicas que se pueden visitar sin desafío aunque su dominio esté bloqueado.
+          La coincidencia es exacta: solo esa URL, no el resto del sitio.
+        </p>
+        <div class="row">
+          <input type="text" id="url-input" placeholder="ej: https://www.youtube.com/watch?v=XXXX" />
+          <button id="url-add" class="btn">Agregar</button>
+        </div>
+        <ul id="url-list" class="item-list"></ul>
+      </section>
+
+      <!-- F2: Desafíos | Acceso + Modos -->
+
+      <section id="challenges" class="card lockable">
+        <h2>Desafíos</h2>
+        <p class="hint">Qué hay que resolver para entrar a un sitio bloqueado. Si habilitás varios tipos, se elige uno al azar en cada intento.</p>
+        <fieldset id="fs-challenges">
+          <h3>Tipos habilitados</h3>
+          <label class="toggle-row"><input type="checkbox" id="type-wait" /> <span class="type-label"><svg class="lucide accent" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 22h14"/><path d="M5 2h14"/><path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22"/><path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2"/></svg> Espera forzada</span></label>
+          <div class="indent">
+            <label>Duración: <input type="number" id="wait-seconds" min="3" style="width:80px" /> segundos</label>
+          </div>
+          <label class="toggle-row"><input type="checkbox" id="type-cognitive" /> <span class="type-label"><svg class="lucide accent" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1.3.5 2.6 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg> Esfuerzo cognitivo</span></label>
+          <div class="indent">
+            <div id="cognitive-list"></div>
+            <h3>Dificultad</h3>
+            <label class="radio-row"><input type="radio" name="difficulty" value="easy" /> Fácil</label>
+            <label class="radio-row"><input type="radio" name="difficulty" value="hard" /> Difícil</label>
+          </div>
+          <label class="toggle-row"><input type="checkbox" id="type-reflective" /> <span class="type-label"><svg class="lucide accent" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg> Fricción reflexiva (transcribir una frase)</span></label>
+        </fieldset>
+      </section>
+
+      <div class="stack">
+
+      <section id="access" class="card lockable">
+        <h2>Acceso tras resolver el desafío</h2>
+        <fieldset id="fs-access">
+          <label class="radio-row">
+            <input type="radio" name="access-mode" value="timed" />
+            Por tiempo limitado:
+            <input type="number" id="access-minutes" min="1" style="width:70px" /> minutos
+          </label>
+          <label class="radio-row">
+            <input type="radio" name="access-mode" value="tab" />
+            Hasta cerrar la pestaña
+          </label>
+        </fieldset>
+      </section>
+
+      <section id="modes" class="card">
+        <h2>Modos de bloqueo</h2>
+
+        <h3>Siempre activo</h3>
+        <label class="toggle-row">
+          <input type="checkbox" id="always-toggle" />
+          <span>Bloquear los sitios de la lista de forma permanente</span>
+        </label>
+        <p class="hint">Para apagarlo aplica la fricción de cancelación configurada más abajo.</p>
+
+        <h3>Horarios programados</h3>
+        <p class="hint">Franjas recurrentes por día y hora. Si el fin es menor o igual al inicio, la franja cruza la medianoche.</p>
+        <div class="schedule-form">
+          <div id="day-boxes" class="day-boxes"></div>
+          <div class="row">
+            <label>De <input type="time" id="sched-start" value="09:00" /></label>
+            <label>a <input type="time" id="sched-end" value="18:00" /></label>
+            <button id="sched-add" class="btn">Agregar horario</button>
+          </div>
+        </div>
+        <ul id="sched-list" class="item-list"></ul>
+      </section>
+
+      </div>
+
+      <!-- F3: Cancelación + Urgencias | Hard Mode + Apariencia -->
+      <div class="stack">
+
+      <section id="cancel" class="card lockable">
+        <h2>Cancelar un bloqueo activo</h2>
+        <fieldset id="fs-cancel">
+          <label class="radio-row"><input type="radio" name="cancel-friction" value="easy" /> Detener fácil (un botón, sin condiciones)</label>
+          <label class="radio-row"><input type="radio" name="cancel-friction" value="friction" /> Detener con fricción (hay que resolver un desafío)</label>
+        </fieldset>
+      </section>
+
+      <section id="quota" class="card lockable">
+        <h2>Cupo de urgencias</h2>
+        <p class="hint">Pases directos sin desafío (para entrar a un sitio o detener un bloqueo).</p>
+        <p id="quota-status" class="quota-status"></p>
+        <fieldset id="fs-quota">
+          <h3>Ventana de reseteo</h3>
+          <label class="radio-row"><input type="radio" name="quota-policy" value="weekly" /> Semanal (lunes a las 00:00)</label>
+          <label class="radio-row"><input type="radio" name="quota-policy" value="daily" /> Diaria (a la medianoche)</label>
+          <label class="radio-row"><input type="radio" name="quota-policy" value="perSession" /> Por sesión de foco (al iniciar una sesión manual)</label>
+        </fieldset>
+      </section>
+
+      </div>
+
+      <div class="stack">
+
+      <section id="hardmode" class="card">
+        <h2>Hard Mode</h2>
+        <p class="hint">
+          Reemplaza tu configuración de desafíos, acceso, cancelación y urgencias por un preset estricto:
+          desafíos cognitivo + reflexivo en dificultad difícil, acceso por 5 minutos fijos,
+          cancelación con fricción y una sola urgencia con reseteo semanal.
+          Al desactivarlo se restaura tu configuración personal.
+        </p>
+        <label class="toggle-row big">
+          <input type="checkbox" id="hardmode-toggle" />
+          <span>Activar Hard Mode</span>
+        </label>
+      </section>
+
+      <section id="appearance" class="card">
+        <h2>Apariencia</h2>
+        <p class="hint">El tema se aplica a toda la extensión: popup, opciones y página de desafío.</p>
+        <label class="radio-row"><input type="radio" name="theme" value="light" /> Claro (papel)</label>
+        <label class="radio-row"><input type="radio" name="theme" value="dark" /> Oscuro (tinta)</label>
+      </section>
+
+      </div>
+      </div>
+
+      <section id="stats" class="card">
+        <h2>Estadísticas de foco</h2>
+        <div id="stats-grid" class="stats-grid"></div>
+        <div class="row" style="margin-top: 14px">
+          <button id="stats-reset" class="btn btn-outline-danger">Reiniciar estadísticas</button>
+        </div>
+      </section>
+
+      <section id="help" class="card help">
+        <h2>Cómo funciona FocusGate</h2>
+
+        <h3>La idea</h3>
+        <p>
+          FocusGate no es un candado absoluto: es un peaje. Mientras un bloqueo está activo,
+          entrar a un sitio de tu lista te cuesta un desafío. La fricción te da el momento de
+          pausa necesario para decidir de forma consciente si de verdad querés entrar, en lugar
+          de hacerlo en piloto automático.
+        </p>
+
+        <h3>Sitios y excepciones</h3>
+        <p>
+          La lista de <b>sitios bloqueados</b> funciona por dominio e incluye sus subdominios:
+          bloquear <code>youtube.com</code> también bloquea <code>m.youtube.com</code>. El sitio
+          bloqueado nunca llega a cargar: la navegación se redirige a la página del desafío antes
+          de que salga el primer request.
+        </p>
+        <p>
+          Las <b>excepciones</b> son URLs exactas que quedan libres dentro de un dominio bloqueado.
+          Por ejemplo, un video puntual de YouTube que necesitás para estudiar: esa URL entra sin
+          desafío, pero la home, las búsquedas y cualquier otro video siguen bloqueados.
+        </p>
+
+        <h3>Los tres modos de bloqueo</h3>
+        <ul>
+          <li><b>Sesión manual:</b> arrancás una sesión desde el popup eligiendo los minutos (25 por defecto). Al cumplirse el tiempo, el bloqueo se levanta solo.</li>
+          <li><b>Horario programado:</b> franjas recurrentes por día y hora (ej. lunes a viernes de 9 a 18) que se activan solas. Si el fin es menor o igual al inicio, la franja cruza la medianoche.</li>
+          <li><b>Siempre activo:</b> bloqueo permanente hasta que lo apagues.</li>
+        </ul>
+        <p>Los tres modos conviven: si cualquiera dice que un sitio debe estar bloqueado, está bloqueado.</p>
+
+        <h3>Los desafíos</h3>
+        <ul>
+          <li><b>Espera forzada:</b> un contador regresivo. Esperás y entrás.</li>
+          <li><b>Esfuerzo cognitivo:</b> un problema mental corto (cuentas, secuencias, memoria…). Elegís cuáles del catálogo están activos y la dificultad.</li>
+          <li><b>Fricción reflexiva:</b> transcribir a mano, sin pegar, una frase sobre atención y uso del tiempo, hasta que coincida exactamente.</li>
+        </ul>
+        <p>
+          Si habilitás más de un tipo, en cada intento se elige uno al azar. Responder mal un
+          desafío cognitivo genera uno nuevo: no se puede resolver por prueba y error.
+        </p>
+
+        <h3>Qué pasa después de resolver un desafío</h3>
+        <p>
+          El acceso nunca es permanente. Según lo que configures, dura una cantidad de minutos
+          (5 por defecto, para todo el dominio) o dura mientras no cierres esa pestaña. Cuando
+          vence, el próximo intento de entrar exige un desafío nuevo.
+        </p>
+
+        <h3>Detener un bloqueo antes de tiempo</h3>
+        <p>
+          Podés cancelar cualquier bloqueo en curso. Con <b>detener fácil</b> es un botón y listo;
+          con <b>detener con fricción</b> tenés que resolver un desafío igual que para entrar a un
+          sitio. Cancelar una franja de horario la pausa solo hasta que termine esa franja: la
+          regla vuelve a regir en su próxima ocurrencia.
+        </p>
+
+        <h3>Urgencias</h3>
+        <p>
+          Tenés un cupo de hasta 3 pases directos: entrar a un sitio o detener un bloqueo sin
+          resolver nada. El cupo se recarga según la ventana que elijas (semanal, diaria o por
+          sesión de foco) y siempre está visible en el popup. Cuando se agota, volvés a los
+          desafíos hasta la próxima recarga.
+        </p>
+
+        <h3>Hard Mode</h3>
+        <p>
+          Un interruptor que reemplaza tu configuración por un preset estricto: desafíos cognitivo
+          + reflexivo en difícil, acceso por 5 minutos fijos, cancelación siempre con fricción y una
+          sola urgencia semanal. Mientras está activo, esas opciones quedan bloqueadas para edición.
+          Al apagarlo, tu configuración personal vuelve tal como estaba.
+        </p>
+
+        <h3>Privacidad</h3>
+        <p>
+          Todo (listas, configuración, estadísticas, estado de sesiones y cupo) se guarda localmente
+          en tu navegador. No hay cuentas, servidores ni sincronización externa.
+        </p>
+      </section>
+    </main>
+  </div>
+  <script type="module" src="options.js"></script>
+</body>
+</html>

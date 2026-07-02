@@ -1,0 +1,41 @@
+/* Paleta compartida de FocusGate: "Papel & Tinta" en claro y oscuro.
+   El tema activo se aplica con data-theme en <html> (ver common/theme.js). */
+
+:root {
+  color-scheme: light;
+  --bg: #f5f1e8;
+  --card: #fffdf8;
+  --border: #e3dbc9;
+  --border-strong: #d5cab2;
+  --text: #2b2a25;
+  --muted: #7a7466;
+  --accent: #0e6b63;
+  --accent-soft: #e3efe9;
+  --accent-border: #c9dfd6;
+  --gold: #b8863b;
+  --bad: #a8402f;
+  --bad-soft: #f6e7e0;
+  --bad-border: #e8cfc2;
+  --ok: #2e7d5b;
+  --shadow: 0 1px 3px rgba(80, 70, 50, 0.08);
+  --serif: Georgia, 'Times New Roman', serif;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #1f1c16;
+  --card: #2a2620;
+  --border: #3c362b;
+  --border-strong: #4f4735;
+  --text: #ece7da;
+  --muted: #a59c89;
+  --accent: #4db6a5;
+  --accent-soft: rgba(77, 182, 165, 0.13);
+  --accent-border: rgba(77, 182, 165, 0.4);
+  --gold: #d9a856;
+  --bad: #e07856;
+  --bad-soft: rgba(224, 120, 86, 0.13);
+  --bad-border: rgba(224, 120, 86, 0.4);
+  --ok: #58b48c;
+  --shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+}

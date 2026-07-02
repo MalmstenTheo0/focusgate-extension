@@ -1,0 +1,171 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.wrap { width: 100%; max-width: 640px; }
+
+.lucide { vertical-align: -2px; flex-shrink: 0; }
+
+.head { text-align: center; margin-bottom: 20px; }
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 21px;
+  font-weight: 700;
+}
+.brand .lucide { color: var(--accent); }
+.subtitle { color: var(--muted); margin-top: 6px; font-size: 14px; }
+.subtitle b { color: var(--text); }
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 28px;
+  box-shadow: var(--shadow);
+}
+
+.loading { color: var(--muted); text-align: center; }
+
+.challenge-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  padding: 4px 10px;
+  border-radius: 4px;
+  margin-bottom: 16px;
+}
+
+.prompt { font-size: 18px; line-height: 1.5; margin-bottom: 8px; }
+
+.detail {
+  font-size: 20px;
+  font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 14px 16px;
+  margin: 14px 0;
+  line-height: 1.6;
+  word-break: break-word;
+}
+
+.phrase {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 16px;
+  line-height: 1.75;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 6px;
+  padding: 16px 18px;
+  margin: 14px 0;
+  user-select: none;
+}
+
+input[type="text"], textarea {
+  width: 100%;
+  background: var(--card);
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  color: var(--text);
+  font-size: 16px;
+  padding: 12px 14px;
+  margin-top: 10px;
+  font-family: inherit;
+}
+textarea { min-height: 130px; resize: vertical; line-height: 1.6; }
+input:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: -1px; border-color: transparent; }
+
+.row { display: flex; gap: 10px; align-items: center; margin-top: 16px; flex-wrap: wrap; }
+
+.btn {
+  border: none;
+  border-radius: 6px;
+  padding: 12px 22px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  background: var(--accent);
+  color: var(--card);
+  transition: opacity 0.15s;
+}
+.btn:disabled { opacity: 0.35; cursor: not-allowed; }
+.btn:not(:disabled):hover { opacity: 0.88; }
+
+.btn-emergency {
+  background: transparent;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  color: var(--gold);
+  font-weight: 500;
+  font-size: 13px;
+  padding: 8px 14px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: inherit;
+}
+.btn-emergency:hover { border-color: var(--gold); }
+.btn-emergency:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.feedback { margin-top: 12px; font-size: 14px; min-height: 20px; }
+.feedback.bad { color: var(--bad); }
+.feedback.ok { color: var(--ok); }
+
+.countdown {
+  font-size: 64px;
+  font-weight: 700;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  margin: 18px 0 6px;
+}
+
+.progress {
+  height: 6px;
+  background: var(--border);
+  border-radius: 3px;
+  overflow: hidden;
+  margin: 14px 0 20px;
+}
+.progress > div { height: 100%; background: var(--accent); transition: width 0.2s linear; }
+
+.memorize-digits {
+  font-size: 44px;
+  letter-spacing: 0.15em;
+  text-align: center;
+  font-family: ui-monospace, Consolas, monospace;
+  margin: 24px 0;
+}
+
+.typed-count { font-size: 13px; color: var(--muted); margin-top: 8px; text-align: right; }
+.typed-count.ok { color: var(--ok); }
+
+.foot { margin-top: 18px; text-align: center; }
+.emergency { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.quota-note { font-size: 12px; color: var(--muted); }
+.hidden { display: none !important; }
+
+.done { text-align: center; padding: 12px 0; }
+.done .big { color: var(--ok); margin-bottom: 12px; }
+.done .big.warn { color: var(--gold); }
+.done p { color: var(--muted); margin-bottom: 18px; }

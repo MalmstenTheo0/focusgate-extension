@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FocusGate — Sitio bloqueado</title>
+  <link rel="stylesheet" href="../common/theme.css" />
+  <link rel="stylesheet" href="challenge.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="head">
+      <div class="brand">
+        <svg class="lucide" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/></svg>
+        <span class="brand-name">FocusGate</span>
+      </div>
+      <p id="subtitle" class="subtitle"></p>
+    </header>
+
+    <main id="card" class="card">
+      <p class="loading">Cargando…</p>
+    </main>
+
+    <footer class="foot">
+      <div id="emergency-box" class="emergency hidden">
+        <button id="emergency-btn" class="btn-emergency"></button>
+        <p id="quota-note" class="quota-note"></p>
+      </div>
+    </footer>
+  </div>
+  <script type="module" src="challenge.js"></script>
+</body>
+</html>
